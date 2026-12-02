@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" width="1120" height="420" font-family="-apple-system,'Apple SD Gothic Neo','Pretendard','Noto Sans KR',system-ui,sans-serif" role="img" aria-label="본편 원본 5.95달러, 번외 12편 1.65달러, 번외 13편과 운영 9.45달러, 재현 0.11달러, 잊은 2주 0.22달러를 더해 17.38달러이고 전부 크레딧으로 냈습니다">
+<style>.s0{opacity:0;animation:st0 15s ease-out infinite}@keyframes st0{0%,4%{opacity:0}9%,94%{opacity:1}100%{opacity:0}}.s1{opacity:0;animation:st1 15s ease-out infinite}@keyframes st1{0%,20%{opacity:0}25%,94%{opacity:1}100%{opacity:0}}.s2{opacity:0;animation:st2 15s ease-out infinite}@keyframes st2{0%,36%{opacity:0}41%,94%{opacity:1}100%{opacity:0}}.s3{opacity:0;animation:st3 15s ease-out infinite}@keyframes st3{0%,52%{opacity:0}57%,94%{opacity:1}100%{opacity:0}}.s4{opacity:0;animation:st4 15s ease-out infinite}@keyframes st4{0%,68%{opacity:0}73%,94%{opacity:1}100%{opacity:0}}@media (prefers-reduced-motion:reduce){.s0{animation:none;opacity:1}.s1{animation:none;opacity:1}.s2{animation:none;opacity:1}.s3{animation:none;opacity:1}.s4{animation:none;opacity:1}}</style>
+<rect width="1120" height="420" rx="14" fill="#fff"/>
+<rect x=".5" y=".5" width="1119" height="419" rx="14" fill="none" stroke="#d9dfe5"/>
+<text x="44" y="62" font-size="25" font-weight="700" fill="#16202b">다섯 구간을 더하면 $17.38입니다</text>
+<text x="44" y="92" font-size="14" fill="#5a6b7b">크레딧을 빼기 전의 사용액이고, 실제로 낸 돈은 $0입니다</text>
+<g class="s0">
+<rect x="44.0" y="140" width="185.6" height="160" rx="12" fill="#fafbfc" stroke="#16202b" stroke-width="2"/><text x="60.0" y="172" font-size="13" font-weight="700" fill="#16202b">1</text><text x="60.0" y="204" font-size="16.5" font-weight="700" fill="#16202b">본편 원본 $5.95</text>
+<text x="60.0" y="232" font-size="13" fill="#5a6b7b">7월 15일~10월 6일,</text>
+<text x="60.0" y="251" font-size="13" fill="#5a6b7b">하룻밤 사고 포함</text>
+</g>
+<g class="s1">
+<path d="M233.6,220.0 L246.6,220.0" stroke="#5a6b7b" stroke-width="2.5"/><path d="M246.6,214.0 L254.6,220.0 L246.6,226.0 z" fill="#5a6b7b"/>
+<rect x="255.6" y="140" width="185.6" height="160" rx="12" fill="#fafbfc" stroke="#16202b" stroke-width="2"/><text x="271.6" y="172" font-size="13" font-weight="700" fill="#16202b">2</text><text x="271.6" y="204" font-size="16.5" font-weight="700" fill="#16202b">번외 ⑫ $1.65</text>
+<text x="271.6" y="232" font-size="13" fill="#5a6b7b">10월 7일~16일,</text>
+<text x="271.6" y="251" font-size="13" fill="#5a6b7b">클러스터 여덟 번</text>
+</g>
+<g class="s2">
+<path d="M445.2,220.0 L458.2,220.0" stroke="#5a6b7b" stroke-width="2.5"/><path d="M458.2,214.0 L466.2,220.0 L458.2,226.0 z" fill="#5a6b7b"/>
+<rect x="467.2" y="140" width="185.6" height="160" rx="12" fill="#fafbfc" stroke="#16202b" stroke-width="2"/><text x="483.2" y="172" font-size="13" font-weight="700" fill="#16202b">3</text><text x="483.2" y="204" font-size="16.5" font-weight="700" fill="#16202b">번외 ⑬ $9.45</text>
+<text x="483.2" y="232" font-size="13" fill="#5a6b7b">10월 17일~11월</text>
+<text x="483.2" y="251" font-size="13" fill="#5a6b7b">6일, 운영 서버 포함</text>
+</g>
+<g class="s3">
+<path d="M656.8,220.0 L669.8,220.0" stroke="#5a6b7b" stroke-width="2.5"/><path d="M669.8,214.0 L677.8,220.0 L669.8,226.0 z" fill="#5a6b7b"/>
+<rect x="678.8" y="140" width="185.6" height="160" rx="12" fill="#fafbfc" stroke="#1d8102" stroke-width="2"/><text x="694.8" y="172" font-size="13" font-weight="700" fill="#1d8102">4</text><text x="694.8" y="204" font-size="16.5" font-weight="700" fill="#16202b">재현 하루 $0.11</text>
+<text x="694.8" y="232" font-size="13" fill="#5a6b7b">11월 17일, ⑧~⑩편을</text>
+<text x="694.8" y="251" font-size="13" fill="#5a6b7b">다시 돌린 날</text>
+</g>
+<g class="s4">
+<path d="M868.4,220.0 L881.4,220.0" stroke="#5a6b7b" stroke-width="2.5"/><path d="M881.4,214.0 L889.4,220.0 L881.4,226.0 z" fill="#5a6b7b"/>
+<rect x="890.4" y="140" width="185.6" height="160" rx="12" fill="#fff5f3" stroke="#d13212" stroke-width="2"/><text x="906.4" y="172" font-size="13" font-weight="700" fill="#d13212">5</text><text x="906.4" y="204" font-size="16.5" font-weight="700" fill="#16202b">잊은 2주 $0.22</text>
+<text x="906.4" y="232" font-size="13" fill="#5a6b7b">11월 18일부터, 지우지</text>
+<text x="906.4" y="251" font-size="13" fill="#5a6b7b">않은 네 가지</text>
+</g>
+<text x="44" y="346" font-size="14.5" fill="#16202b">가장 큰 칸은 실습이 아니라 실제 서비스를 올린 3주입니다. 마지막 칸은 작지만 ①편의 빨간 칸과 같은 종류입니다.</text>
+<text x="44" y="392" font-size="12.5" fill="#5a6b7b">그림은 AI가 코드로 그렸습니다</text>
+</svg>
