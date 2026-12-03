@@ -107,6 +107,10 @@ writing-style.md의 구조를 따른다. 뼈대:
   python3 .claude/skills/write-study-post/check-prose.py --flow <초안.md>
   grep -c "—" <초안.md>      # 캡션 라벨(Fig.1 —) 말고는 0 이어야 한다
   ```
+- 🔴 **셸 블록은 독자가 zsh 에 그대로 붙여 넣는다 (2026-12-03, ⑭편 QA HIGH).** macOS 기본 zsh 는
+  명령 뒤의 `# 22 destroyed` 를 주석이 아니라 인자로 넘기고, 따옴표 없는 `<본인-값>` 은 리다이렉트로 읽는다.
+  기대 출력은 블록 아래 문단에 쓰고, 자리표시는 `B="<본인만의-버킷-이름>"` 처럼 따옴표 안에 둔다.
+  `--flow` 가 이 검사를 함께 돌린다. 이미 발행한 글만 볼 때는 `check-prose.py --shell <글.md>`.
 - **그림**은 편마다 이해를 돕는 자리에 1~2장. 관계·흐름은 코드 블록 안 ASCII,
   상태가 바뀌는 것(켜고 끄기, 선이 올라가기)은 **움직이는 SVG**(`scripts/figures/<시리즈>/anim*.py`).
   mermaid 는 쓰지 않는다. 그림 안 문구는 질문형이 아니라 **결론을 말한다.**
