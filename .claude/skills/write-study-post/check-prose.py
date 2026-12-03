@@ -12,7 +12,8 @@
 사용:
   python3 check-prose.py <초안.md> [...]                    초안 채점
   python3 check-prose.py --baseline 'contents/posts/**/*.md'  기준선 재계산
-  python3 check-prose.py --flow <초안.md> [...]             흐름 프로파일 (문단 기준, EKS 실습기부터)
+  python3 check-prose.py --flow <초안.md> [...]             흐름 프로파일 (문단 기준, EKS 실습기부터) + 셸 블록 검사
+  python3 check-prose.py --shell <글.md> [...]              셸 블록만: zsh 에 붙여 넣으면 깨지는 줄
 """
 import io, re, sys, glob, statistics as st, collections
 
@@ -267,13 +268,78 @@ def flow_report(path):
     return ok
 
 
+SHELL_LANGS = {"bash", "sh", "zsh", "shell", "console"}
+
+
+def _unquoted(line):
+    """따옴표 밖의 글자만 남기고, 따옴표 안은 공백으로 지운다. 위치는 그대로 둔다."""
+    out, q = [], None
+    for i, ch in enumerate(line):
+        if q:
+            out.append(" ")
+            if ch == q and (q == "'" or line[i - 1] != "\\"):
+                q = None
+        elif ch in "'\"":
+            q = ch
+            out.append(" ")
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def shell_issues(path):
+    """독자가 macOS 기본 셸(zsh)에 그대로 붙여 넣으면 깨지는 줄을 찾는다 (2026-12-03, ⑭편 QA).
+
+    zsh 는 interactivecomments 가 꺼져 있어, 명령 뒤의 `# 설명` 이 주석이 아니라 인자로 넘어간다.
+    따옴표 없는 `<본인 이메일>` 같은 자리표시는 리다이렉트로 읽힌다.
+    heredoc 안은 셸이 해석하지 않으므로 건너뛴다.
+    """
+    issues, lang, end = [], None, None
+    for n, line in enumerate(io.open(path, encoding="utf-8"), 1):
+        line = line.rstrip("\n")
+        fence = re.match(r"^\s*```(\w*)", line)
+        if fence and end is None:
+            lang = None if lang is not None else (fence.group(1).lower() or "")
+            continue
+        if lang not in SHELL_LANGS:
+            continue
+        if end is not None:
+            if line.strip() == end:
+                end = None
+            continue
+        if line.lstrip().startswith("#"):
+            continue  # 한 줄 전체 주석은 zsh 가 '#: command not found' 만 찍고 넘어간다
+        bare = _unquoted(line)
+        doc =re.search(r"<<-?\s*'?\"?(\w+)", line)
+        if doc:
+            end = doc.group(1)
+        if re.search(r"\S\s+#", bare):
+            issues.append((n, "줄 끝 # 주석", line.strip()))
+        for m in re.finditer(r"(?<![<\d])<(?![<(\s])[^<>\n]+>", bare):
+            issues.append((n, "따옴표 없는 <자리표시>", m.group(0)))
+    return issues
+
+
+def shell_report(path):
+    issues = shell_issues(path)
+    if not issues:
+        print(f"   ✅ 셸 블록 ({path}): zsh 에 그대로 붙여 넣어도 깨지는 줄 없음")
+        return True
+    print(f"   🔴 셸 블록: zsh 에 붙여 넣으면 깨지는 줄 {len(issues)}개. 설명은 문단으로, 자리표시는 따옴표 안으로:")
+    for n, kind, text in issues:
+        print(f"        {path}:{n}  [{kind}]  {text[:70]}")
+    return False
+
+
 if __name__ == "__main__":
     args = sys.argv[1:]
     if not args:
         print(__doc__)
         sys.exit(2)
     if args[0] == "--flow":
-        sys.exit(0 if all([flow_report(a) for a in args[1:]]) else 1)
+        sys.exit(0 if all([flow_report(a) and shell_report(a) for a in args[1:]]) else 1)
+    if args[0] == "--shell":
+        sys.exit(0 if all([shell_report(a) for a in args[1:]]) else 1)
     if args[0] == "--baseline":
         baseline(args[1])
         sys.exit(0)
