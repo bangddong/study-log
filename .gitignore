@@ -78,3 +78,6 @@ package-lock.json
 
 # 원고 초안 (Notion이 원본, 세션 간 보존용 로컬 사본)
 .claude/drafts/
+
+# humanize-korean 작업 폴더 (cwd 기준으로 생긴다)
+_workspace/

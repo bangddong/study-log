@@ -147,6 +147,22 @@ writing-style.md의 구조를 따른다. 뼈대:
 **쓴 쪽이 자기 글을 검수하지 않는다.** 기계 검사가 통과한 뒤, Notion 에 올리기 전에 서브에이전트에게 맡긴다.
 
 1. 기계 검사를 먼저 돌려 전부 ✅ 로 만든다(3-2).
+1-1. 🔴 **AI 티 윤문 (2026-12-04, 필수).** ⑭편은 숫자 검수만 하고 윤문을 건너뛰어 사용자가 "다시 빽빽해졌다"고 했다.
+   이미 발행한 글을 고칠 때도, 고친 절만이 아니라 **글 전체**를 돌린다.
+   - 설치 확인: `claude plugin list | grep humanize-korean`. 없으면 설치하고 **새 세션에서** 이어 간다(플러그인은 시작할 때 읽힌다).
+     ```bash
+     claude plugin marketplace add epoko77-ai/im-not-ai
+     claude plugin install humanize-korean@im-not-ai
+     ```
+   - 코드 블록·표·그림 줄·인라인 코드는 윤문 대상이 아니다. 빼 두고 넘긴 뒤 되돌린다. `restore` 가 실패하면 윤문이 코드를 건드린 것이니 그 결과는 버린다.
+     ```bash
+     H=.claude/skills/write-study-post/humanize-prep.py
+     python3 $H strip   <초안.md> <scratchpad>/prose.txt <scratchpad>/keep.json
+     # prose.txt 를 humanize-korean 스킬로 윤문한다. 장르는 blog, 강도는 보수
+     python3 $H restore <scratchpad>/final.md <scratchpad>/keep.json <초안.md>
+     ```
+   - 윤문 뒤 `check-prose.py --flow` 를 **다시** 돌린다. 윤문이 문장을 쪼개 짧은 문장 비율을 올리거나, 줄표를 넣을 수 있다.
+   - 이 문체 규칙(`writing-style.md`)과 윤문이 부딪치면 문체 규칙이 이긴다. 숫자와 1인칭 사실은 윤문 전후로 같아야 하고, 그 대조는 QA가 한다.
 2. 서브에이전트를 띄운다. study-log 에서 실행한 세션이면 `post-qa-reviewer` 를, 다른 레포에서 실행한 세션이면
    범용 에이전트에 `.claude/skills/write-study-post/qa-prompt.md` **전문**을 붙여 넘긴다.
    초안 파일, 숫자의 출처, 앞뒤 편, 그림 생성기 경로를 함께 준다. **읽기 전용**이라고 명시한다.
@@ -192,6 +208,7 @@ Notion 작성 완료 후 **반드시 멈추고** 사용자에게 보여준다:
 - [ ] 한 문단 안에서 `~입니다.`가 4번 이상 연달아 오는 곳이 없는가
 - [ ] `check-prose.py --flow` 가 전부 ✅ 인가 (문단·접속어·짧은 문장·표·질문·그림·나열)
 - [ ] 절이 장면이나 질문으로 열리는가, 그림을 문장으로 소개했는가
+- [ ] **humanize-korean 윤문을 글 전체에 돌렸는가** (코드 블록은 `humanize-prep.py` 로 지켰는가)
 - [ ] **QA 서브에이전트가 PASS 를 냈는가**
 - [ ] 본문에 줄표(—)가 없는가
 - [ ] 금액·시간·비율을 출처에서 다시 확인했는가, 글 안의 표와 서로 맞는가
