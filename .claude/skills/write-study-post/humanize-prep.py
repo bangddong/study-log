@@ -10,12 +10,16 @@ im-not-ai 의 Do-NOT list 는 수치·고유명사·직접 인용만 지키고 �
   python3 humanize-prep.py restore <윤문.md> <보관.json> <결과.md>
 
 restore 는 자리표시가 하나라도 사라지거나 늘었으면 실패한다(윤문이 코드를 건드렸다는 뜻).
+윤문본 끝의 요약 블록(<!-- HUMANIZE-SUMMARY v1.6.1 ... -->)은 restore 가 먼저 떼어 낸다.
+요약 표가 자리표시를 다시 인용하므로, 떼지 않으면 멀쩡한 윤문본도 '중복'으로 실패한다
+(2026-12-07, ⑦편에서 K67·K89 중복으로 멈췄다. 표지에 버전이 붙어 있어 정확한 문자열로는 못 찾는다).
 """
 import io, json, re, sys
 
 FENCE = re.compile(r"^```.*?^```[ \t]*$", re.S | re.M)
 LINE = re.compile(r"^(\|.*\||!\[.*|---)[ \t]*$", re.M)   # 표 줄, 그림 줄, 구분선
 INLINE = re.compile(r"`[^`\n]+`")
+SUMMARY = re.compile(r"\n*<!-- HUMANIZE-SUMMARY.*\Z", re.S)   # 버전 표기가 붙는다
 
 
 def strip(src, out_txt, out_json):
@@ -35,6 +39,9 @@ def strip(src, out_txt, out_json):
 
 def restore(src, in_json, out_md):
     text = io.open(src, encoding="utf-8").read()
+    text, cut = SUMMARY.subn("\n", text)
+    if cut:
+        print("요약 블록을 떼어 냈다")
     keep = json.load(io.open(in_json, encoding="utf-8"))
     found = re.findall(r"⟦K(\d+)⟧", text)
     want = [str(i) for i in range(1, len(keep) + 1)]
