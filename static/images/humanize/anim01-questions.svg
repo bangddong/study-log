@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" font-family="-apple-system,'Apple SD Gothic Neo','Pretendard','Noto Sans KR',system-ui,sans-serif" role="img" aria-label="질문 열 개 중 다섯 개를 humanize-korean이 평서문으로 바꿨고, 검토에서 세 개를 되살려 여덟 개가 남았습니다">
+<style>
+.s1,.s2,.s3,.q,.d,.g{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+@keyframes show1{0%,30%{opacity:1}36%,96%{opacity:0}100%{opacity:1}}
+@keyframes show2{0%,30%{opacity:0}36%,63%{opacity:1}69%,100%{opacity:0}}
+@keyframes show3{0%,63%{opacity:0}69%,96%{opacity:1}100%{opacity:0}}
+@keyframes lostkept{0%,30%{opacity:1}36%,96%{opacity:0}100%{opacity:1}}
+@keyframes lostback{0%,30%{opacity:1}36%,63%{opacity:0}69%,96%{opacity:1}100%{opacity:1}}
+@keyframes dimkept{0%,30%{opacity:0}36%,96%{opacity:1}100%{opacity:0}}
+@keyframes dimback{0%,30%{opacity:0}36%,63%{opacity:1}69%,100%{opacity:0}}
+@keyframes green{0%,63%{opacity:0}69%,96%{opacity:1}100%{opacity:0}}
+.s1{animation-name:show1}.s2{animation-name:show2;opacity:0}.s3{animation-name:show3;opacity:0}
+.q.lk{animation-name:lostkept}.q.lb{animation-name:lostback}
+.d.lk{animation-name:dimkept;opacity:0}.d.lb{animation-name:dimback;opacity:0}
+.g{animation-name:green;opacity:0}
+/* 움직임을 줄인 독자에게는 최종 상태인 장면 3 을 보여 준다 */
+@media (prefers-reduced-motion:reduce){
+  .s1,.s2,.s3,.q,.d,.g{animation:none}
+  .s1,.s2{opacity:0}.s3{opacity:1}.q.lk{opacity:0}.d.lk{opacity:1}.q.lb{opacity:1}.d.lb{opacity:0}.g{opacity:1}
+}</style>
+<rect width="1120" height="560" rx="14" fill="#fff"/>
+<rect x=".5" y=".5" width="1119" height="559" rx="14" fill="none" stroke="#d9dfe5"/>
+<text x="44" y="62" font-size="25" font-weight="700" fill="#16202b">humanize-korean은 질문 다섯 개를 평서문으로 바꿨습니다</text>
+<text x="44" y="92" font-size="14" fill="#5a6b7b">EKS 실습기 ③편의 질문 열 개입니다. 검토에서 셋은 되살리고, 평서문으로 읽어도 괜찮은 둘은 그대로 두었습니다</text>
+<rect x="44" y="118" width="176" height="34" rx="17" fill="#fff" stroke="#d9dfe5"/>
+<text x="132" y="140" font-size="14" fill="#5a6b7b" text-anchor="middle">1. 원문</text>
+<g class="s1"><rect x="44" y="118" width="176" height="34" rx="17" fill="#16202b"/><text x="132" y="140" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1. 원문</text></g>
+<rect x="234" y="118" width="176" height="34" rx="17" fill="#fff" stroke="#d9dfe5"/>
+<text x="322" y="140" font-size="14" fill="#5a6b7b" text-anchor="middle">2. 다듬은 뒤</text>
+<g class="s2"><rect x="234" y="118" width="176" height="34" rx="17" fill="#16202b"/><text x="322" y="140" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">2. 다듬은 뒤</text></g>
+<rect x="424" y="118" width="176" height="34" rx="17" fill="#fff" stroke="#d9dfe5"/>
+<text x="512" y="140" font-size="14" fill="#5a6b7b" text-anchor="middle">3. 검토한 뒤</text>
+<g class="s3"><rect x="424" y="118" width="176" height="34" rx="17" fill="#16202b"/><text x="512" y="140" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">3. 검토한 뒤</text></g>
+<rect x="44" y="182" width="500" height="46" rx="10" fill="#f6f8fa" stroke="#d9dfe5"/>
+<circle cx="68" cy="205" r="12" fill="#16202b"/><text x="68" y="210" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">?</text><text x="92" y="211" font-size="16" fill="#16202b">이 파일을 잃어버리면 어떻게 될까요?</text>
+<rect x="44" y="240" width="500" height="46" rx="10" fill="#f6f8fa" stroke="#d9dfe5"/>
+<circle cx="68" cy="263" r="12" fill="#16202b"/><text x="68" y="268" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">?</text><text x="92" y="269" font-size="16" fill="#16202b">이 코드의 state는 어디에 둬야 할까요?</text>
+<rect x="44" y="298" width="500" height="46" rx="10" fill="#f6f8fa" stroke="#d9dfe5"/>
+<g class="q lb"><circle cx="68" cy="321" r="12" fill="#16202b"/><text x="68" y="326" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">?</text><text x="92" y="327" font-size="16" fill="#16202b">왜 굳이 코드로 만들까요?</text></g>
+<g class="g"><rect x="44" y="298" width="500" height="46" rx="10" fill="none" stroke="#1d8102" stroke-width="2"/><circle cx="68" cy="321" r="12" fill="#1d8102"/><text x="68" y="326" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">?</text><text x="532" y="327" font-size="13" font-weight="700" fill="#1d8102" text-anchor="end">되살림</text></g>
+<g class="d lb"><circle cx="68" cy="321" r="12" fill="#9aa5b1"/><text x="68" y="326" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">.</text><text x="92" y="327" font-size="16" fill="#9aa5b1" text-decoration="line-through">왜 굳이 코드로 만들까요?</text><text x="532" y="327" font-size="13" font-weight="700" fill="#d13212" text-anchor="end">평서문</text></g>
+<rect x="44" y="356" width="500" height="46" rx="10" fill="#f6f8fa" stroke="#d9dfe5"/>
+<circle cx="68" cy="379" r="12" fill="#16202b"/><text x="68" y="384" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">?</text><text x="92" y="385" font-size="16" fill="#16202b">그대로 두면 어떤 일이 벌어질까요?</text>
+<rect x="44" y="414" width="500" height="46" rx="10" fill="#f6f8fa" stroke="#d9dfe5"/>
+<g class="q lk"><circle cx="68" cy="437" r="12" fill="#16202b"/><text x="68" y="442" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">?</text><text x="92" y="443" font-size="16" fill="#16202b">$10을 넘기 전에는 어떨까요?</text></g>
+<g class="d lk"><circle cx="68" cy="437" r="12" fill="#9aa5b1"/><text x="68" y="442" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">.</text><text x="92" y="443" font-size="16" fill="#9aa5b1" text-decoration="line-through">$10을 넘기 전에는 어떨까요?</text><text x="532" y="443" font-size="13" font-weight="700" fill="#9aa5b1" text-anchor="end">평서문</text></g>
+<rect x="564" y="182" width="500" height="46" rx="10" fill="#f6f8fa" stroke="#d9dfe5"/>
+<circle cx="588" cy="205" r="12" fill="#16202b"/><text x="588" y="210" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">?</text><text x="612" y="211" font-size="16" fill="#16202b">어떻게 된 일일까요?</text>
+<rect x="564" y="240" width="500" height="46" rx="10" fill="#f6f8fa" stroke="#d9dfe5"/>
+<g class="q lb"><circle cx="588" cy="263" r="12" fill="#16202b"/><text x="588" y="268" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">?</text><text x="612" y="269" font-size="16" fill="#16202b">기존 모니터를 지우고 다시 만들어야 할까요?</text></g>
+<g class="g"><rect x="564" y="240" width="500" height="46" rx="10" fill="none" stroke="#1d8102" stroke-width="2"/><circle cx="588" cy="263" r="12" fill="#1d8102"/><text x="588" y="268" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">?</text><text x="1052" y="269" font-size="13" font-weight="700" fill="#1d8102" text-anchor="end">되살림</text></g>
+<g class="d lb"><circle cx="588" cy="263" r="12" fill="#9aa5b1"/><text x="588" y="268" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">.</text><text x="612" y="269" font-size="16" fill="#9aa5b1" text-decoration="line-through">기존 모니터를 지우고 다시 만들어야 할까요?</text><text x="1052" y="269" font-size="13" font-weight="700" fill="#d13212" text-anchor="end">평서문</text></g>
+<rect x="564" y="298" width="500" height="46" rx="10" fill="#f6f8fa" stroke="#d9dfe5"/>
+<g class="q lk"><circle cx="588" cy="321" r="12" fill="#16202b"/><text x="588" y="326" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">?</text><text x="612" y="327" font-size="16" fill="#16202b">왜 하필 $5일까요?</text></g>
+<g class="d lk"><circle cx="588" cy="321" r="12" fill="#9aa5b1"/><text x="588" y="326" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">.</text><text x="612" y="327" font-size="16" fill="#9aa5b1" text-decoration="line-through">왜 하필 $5일까요?</text><text x="1052" y="327" font-size="13" font-weight="700" fill="#9aa5b1" text-anchor="end">평서문</text></g>
+<rect x="564" y="356" width="500" height="46" rx="10" fill="#f6f8fa" stroke="#d9dfe5"/>
+<circle cx="588" cy="379" r="12" fill="#16202b"/><text x="588" y="384" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">?</text><text x="612" y="385" font-size="16" fill="#16202b">가드레일을 만들었으니 이제 안심해도 될까요?</text>
+<rect x="564" y="414" width="500" height="46" rx="10" fill="#f6f8fa" stroke="#d9dfe5"/>
+<g class="q lb"><circle cx="588" cy="437" r="12" fill="#16202b"/><text x="588" y="442" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">?</text><text x="612" y="443" font-size="16" fill="#16202b">임계값을 더 낮추면 되지 않을까요?</text></g>
+<g class="g"><rect x="564" y="414" width="500" height="46" rx="10" fill="none" stroke="#1d8102" stroke-width="2"/><circle cx="588" cy="437" r="12" fill="#1d8102"/><text x="588" y="442" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">?</text><text x="1052" y="443" font-size="13" font-weight="700" fill="#1d8102" text-anchor="end">되살림</text></g>
+<g class="d lb"><circle cx="588" cy="437" r="12" fill="#9aa5b1"/><text x="588" y="442" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">.</text><text x="612" y="443" font-size="16" fill="#9aa5b1" text-decoration="line-through">임계값을 더 낮추면 되지 않을까요?</text><text x="1052" y="443" font-size="13" font-weight="700" fill="#d13212" text-anchor="end">평서문</text></g>
+<g class="s1"><text x="44" y="502" font-size="22" font-weight="700" fill="#16202b">남은 질문 10개</text><text x="214" y="502" font-size="15" fill="#5a6b7b">질문 10개</text></g>
+<g class="s2"><text x="44" y="502" font-size="22" font-weight="700" fill="#16202b">남은 질문 5개</text><text x="214" y="502" font-size="15" fill="#5a6b7b">5개가 평서문이 됐습니다</text></g>
+<g class="s3"><text x="44" y="502" font-size="22" font-weight="700" fill="#16202b">남은 질문 8개</text><text x="214" y="502" font-size="15" fill="#5a6b7b">3개를 되살려 질문 8개</text></g>
+<text x="1076" y="538" font-size="11" fill="#5a6b7b" text-anchor="end">질문 목록은 실제 원문·수정 결과·발행본에서 뽑았고, 작도는 AI가 코드로 했습니다.</text>
+</svg>
