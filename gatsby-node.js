@@ -172,6 +172,7 @@ exports.createSchemaCustomization = ({ actions }) => {
     description: String
     tags: [String!]
     series: String
+    update: Date @dateformat
   }
   `
   createTypes(typeDefs)

@@ -5,7 +5,7 @@ module.exports = {
   copyright: "©dhbang", // copyright in footer
   author: "dhbang",  // Your Name
   siteUrl: "https://dhbang.co.kr", // Your Site URL
-  description: "Hi, Nice to meet you !",  // Blog description
+  description: "AI 에이전트와 AWS를 직접 해 보고, 겪은 것을 적는 기술 블로그",  // Blog description
   links: {
     github: "https://github.com/bangddong",
     linkedIn: "https://www.linkedin.com/in/donghyun-bang-60aa401a8/",
