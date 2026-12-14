@@ -1,5 +1,6 @@
 import React from "react"
 import styled from "styled-components"
+import { Link } from "gatsby"
 
 import { copyright } from "../../../../blog-config"
 
@@ -35,7 +36,11 @@ const Footer = () => {
         </a>
           {" "}Built with Gatsby
         </div>
-        <div id={"copyright"} dangerouslySetInnerHTML={{ __html: copyright }}></div>
+        <div id={"copyright"}>
+          <span dangerouslySetInnerHTML={{ __html: copyright }} />
+          {" · "}<Link to="/about/">소개</Link>
+          {" · "}<Link to="/privacy/">개인정보처리방침</Link>
+        </div>
     </FooterWrapper>
   )
 }
